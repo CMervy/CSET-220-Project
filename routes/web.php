@@ -29,3 +29,6 @@ Route::get('/doctor-home', function () {
 Route::get('/payment', function () {
     return view('payment');
 });
+Route::get('/additional-info', function () {
+    return view('additional-patient-info');
+});
