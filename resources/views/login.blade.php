@@ -17,6 +17,13 @@
             @if (session('status'))
                 <p style="color: #1e7e34;">{{ session('status') }}</p>
             @endif
+            @if ($errors->any())
+                <div style="color: red; margin-bottom: 10px;">
+                    @foreach ($errors->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
             <form method="POST" action="/login">
                 @csrf
                 <label for="email">Email</label>

@@ -9,6 +9,13 @@
 <body>
     <header>
         <h1>Retirement Home</h1>
+        @auth
+            <p>Logged in as {{ Auth::user()->first_name }} ({{ Auth::user()->role->name }})</p>
+            <form method="POST" action="/logout">
+                @csrf
+                <button type="submit">Log Out</button>
+            </form>
+        @endauth
     </header>
 
     <main>

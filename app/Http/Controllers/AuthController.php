@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
@@ -32,5 +33,42 @@ class AuthController extends Controller
         ));
 
         return redirect('/login')->with('status', 'Account created. Waiting for approval.');
+    }
+        public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ]);
+
+        if (!Auth::attempt($credentials)) {
+            return back()->withErrors(['email' => 'Email or password is incorrect.'])->onlyInput('email');
+        }
+
+        if (!Auth::user()->is_approved) {
+            Auth::logout();
+            return back()->withErrors(['email' => 'Your account has not been approved yet.'])->onlyInput('email');
+        }
+
+        $request->session()->regenerate();
+
+        $role = Auth::user()->role->name;
+
+        return match ($role) {
+            'Patient' => redirect('/patient-home'),
+            'Doctor' => redirect('/doctor-home'),
+            'Caregiver' => redirect('/caregiver-home'),
+            'Family' => redirect('/family-home'),
+            default => redirect('/'),
+        };
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/login');
     }
 }
