@@ -2,6 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\RoleController;
+
+
 Route::get('/', function () {
     return view('home');
 });
@@ -11,9 +14,10 @@ Route::get('/login', function () {
 Route::get('/register', function () {
     return view('register');
 });
-Route::get('/roles', function () {
-    return view('roles');
-});
+
+Route::get('/roles', [RoleController::class, 'index']);
+Route::post('/roles', [RoleController::class, 'store']);
+
 Route::get('/patients', function () {
     return view('patients');
 });

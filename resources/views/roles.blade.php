@@ -44,18 +44,12 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>Admin</td>
-                        <td>1</td>
-                    </tr>
-                    <tr>
-                        <td>Supervisor</td>
-                        <td>2</td>
-                    </tr>
-                    <tr>
-                        <td>Doctor</td>
-                        <td>3</td>
-                    </tr>
+                    @foreach ($roles as $role)
+                        <tr>
+                            <td>{{ $role->name }}</td>
+                            <td>{{ $role->access_level }}</td>
+                        </tr>
+                    @endforeach
                 </tbody>
             </table>
         </section>
