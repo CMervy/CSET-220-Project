@@ -14,6 +14,9 @@
     <main>
         <section>
             <h2>Log In</h2>
+            @if (session('status'))
+                <p style="color: #1e7e34;">{{ session('status') }}</p>
+            @endif
             <form method="POST" action="/login">
                 @csrf
                 <label for="email">Email</label>

@@ -14,17 +14,21 @@
     <main>
         <section>
             <h2>Register</h2>
+            @if ($errors->any())
+            <ul style="color: #c0392b;">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+            @endif
             <form method="POST" action="/register">
                 @csrf
-                <label for="role">Role</label>
-                <select id="role" name="role" required>
+                <label for="role_id">Role</label>
+                <select id="role_id" name="role_id" required>
                     <option value="">Select a role</option>
-                    <option value="patient">Patient</option>
-                    <option value="family">Family</option>
-                    <option value="caregiver">Caregiver</option>
-                    <option value="supervisor">Supervisor</option>
-                    <option value="admin">Admin</option>
-                    <option value="doctor">Doctor</option>
+                    @foreach ($roles as $role)
+                        <option value="{{ $role->role_id }}">{{ $role->name }}</option>
+                    @endforeach
                 </select>
 
                 <label for="first_name">First Name</label>
