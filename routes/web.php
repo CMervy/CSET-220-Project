@@ -32,3 +32,27 @@ Route::get('/payment', function () {
 Route::get('/additional-info', function () {
     return view('additional-patient-info');
 });
+Route::get('/patient-home', function () {
+    return view('patients-home');
+});
+Route::get('/caregiver-home', function () {
+    return view('caregivers-home');
+});
+Route::get('/family-home', function () {
+    return view('family-home');
+});
+Route::get('/appointments', function () {
+    return view('doctor-appointment');
+});
+Route::get('/employees', function () {
+    return view('employee');
+});
+Route::get('/roster', function () {
+    return view('roster');
+});
+Route::get('/roster/new', function () {
+    return view('new-roster');
+});
+Route::get('/admin-report', function () {
+    return view('admin-report');
+});
