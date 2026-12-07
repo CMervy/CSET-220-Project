@@ -26,18 +26,18 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>John Smith</td>
-                            <td>Patient</td>
-                            <td><input type="radio" name="approvals[1]" value="yes"></td>
-                            <td><input type="radio" name="approvals[1]" value="no"></td>
-                        </tr>
-                        <tr>
-                            <td>Sarah Jones</td>
-                            <td>Caregiver</td>
-                            <td><input type="radio" name="approvals[2]" value="yes"></td>
-                            <td><input type="radio" name="approvals[2]" value="no"></td>
-                        </tr>
+                        @forelse ($users as $user)
+                            <tr>
+                                <td>{{ $user->first_name }} {{ $user->last_name }}</td>
+                                <td>{{ $user->role->name }}</td>
+                                <td><input type="radio" name="approvals[{{ $user->user_id }}]" value="yes"></td>
+                                <td><input type="radio" name="approvals[{{ $user->user_id }}]" value="no"></td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4">No registrations waiting for approval.</td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
                 <button type="submit">Submit</button>

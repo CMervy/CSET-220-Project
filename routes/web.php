@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\AuthController;
-
+use App\Http\Controllers\RegistrationApprovalController;
 
 Route::get('/', function () {
     return view('home');
@@ -20,9 +20,9 @@ Route::post('/roles', [RoleController::class, 'store']);
 Route::get('/patients', function () {
     return view('patients');
 });
-Route::get('/registration-approval', function () {
-    return view('registration-approval');
-});
+Route::get('/registration-approval', [RegistrationApprovalController::class, 'index']);
+Route::post('/registration-approval', [RegistrationApprovalController::class, 'update']);
+
 Route::get('/patient-of-doctor', function () {
     return view('patient-of-doctor');
 });
