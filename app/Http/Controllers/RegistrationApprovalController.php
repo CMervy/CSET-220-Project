@@ -27,6 +27,10 @@ class RegistrationApprovalController extends Controller
             if ($decision === 'yes') {
                 $user->update(['is_approved' => true]);
             } elseif ($decision === 'no') {
+                if ($user->patient) {
+                    $user->patient->delete();
+                }
+
                 $user->delete();
             }
         }

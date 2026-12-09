@@ -13,6 +13,8 @@ use App\Http\Controllers\FamilyHomeController;
 use App\Http\Controllers\PatientHomeController;
 use App\Http\Controllers\RosterController;
 use App\Http\Middleware\RoleAccess;
+use App\Http\Controllers\PatientController;
+
 
 Route::get('/', function () {
     return view('home');
@@ -29,9 +31,9 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::get('/roles', [RoleController::class, 'index']);
 Route::post('/roles', [RoleController::class, 'store']);
 
-Route::get('/patients', function () {
-    return view('patients');
-});
+Route::get('/patients', [PatientController::class, 'index'])
+    ->middleware(RoleAccess::class . ':admin,supervisor');
+
 Route::get('/registration-approval', [RegistrationApprovalController::class, 'index']);
 Route::post('/registration-approval', [RegistrationApprovalController::class, 'update']);
 
