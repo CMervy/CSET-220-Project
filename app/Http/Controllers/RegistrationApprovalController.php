@@ -31,6 +31,10 @@ class RegistrationApprovalController extends Controller
                     $user->patient->delete();
                 }
 
+                if ($user->employee) {
+                    $user->employee->delete();
+                }
+
                 $user->delete();
             }
         }
