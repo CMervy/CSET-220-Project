@@ -4,16 +4,21 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Appointment extends Model
+class DailyActivity extends Model
 {
-    protected $primaryKey = 'appointment_id';
+    protected $primaryKey = 'activity_id';
     protected $fillable = [
-        'patient_id', 'doctor_id', 'appointment_date', 'comment',
-        'morning_med', 'afternoon_med', 'night_med', 'is_completed',
+        'patient_id', 'caregiver_id', 'activity_date',
+        'morning_med', 'afternoon_med', 'night_med',
+        'breakfast', 'lunch', 'dinner',
     ];
     protected $casts = [
-        'appointment_date' => 'date',
-        'is_completed' => 'boolean',
+        'morning_med' => 'boolean',
+        'afternoon_med' => 'boolean',
+        'night_med' => 'boolean',
+        'breakfast' => 'boolean',
+        'lunch' => 'boolean',
+        'dinner' => 'boolean',
     ];
 
     public function patient()
@@ -21,8 +26,8 @@ class Appointment extends Model
         return $this->belongsTo(Patient::class, 'patient_id', 'patient_id');
     }
 
-    public function doctor()
+    public function caregiver()
     {
-        return $this->belongsTo(Employee::class, 'doctor_id', 'emp_id');
+        return $this->belongsTo(Employee::class, 'caregiver_id', 'emp_id');
     }
 }

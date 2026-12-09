@@ -15,60 +15,38 @@
         <section>
             <h2>New Roster</h2>
             <p class="access-note">Only accessible by admin and supervisor.</p>
+            @include('partials.messages')
 
             <form method="POST" action="/roster/new">
                 @csrf
                 <label for="date">Date</label>
-                <input type="date" id="date" name="date" required>
+                <input type="date" id="date" name="date" value="{{ old('date') }}" required>
 
-                <label for="supervisor">Supervisor</label>
-                <select id="supervisor" name="supervisor" required>
+                <label for="supervisor_id">Supervisor</label>
+                <select id="supervisor_id" name="supervisor_id" required>
                     <option value="">Select a supervisor</option>
-                    <option value="3">Mark Davis</option>
+                    @foreach ($supervisors as $id => $name)
+                        <option value="{{ $id }}" {{ (string) old('supervisor_id') === (string) $id ? 'selected' : '' }}>{{ $name }}</option>
+                    @endforeach
                 </select>
 
-                <label for="doctor">Doctor</label>
-                <select id="doctor" name="doctor" required>
+                <label for="doctor_id">Doctor</label>
+                <select id="doctor_id" name="doctor_id" required>
                     <option value="">Select a doctor</option>
-                    <option value="1">Dr. Alan Brooks</option>
-                    <option value="2">Dr. Sara Lee</option>
+                    @foreach ($doctors as $id => $name)
+                        <option value="{{ $id }}" {{ (string) old('doctor_id') === (string) $id ? 'selected' : '' }}>Dr. {{ $name }}</option>
+                    @endforeach
                 </select>
 
-                <label for="caregiver1">Caregiver 1</label>
-                <select id="caregiver1" name="caregiver1" required>
-                    <option value="">Select a caregiver</option>
-                    <option value="4">Anna Lopez</option>
-                    <option value="5">James Carter</option>
-                    <option value="6">Maria Gomez</option>
-                    <option value="7">Priya Shah</option>
-                </select>
-
-                <label for="caregiver2">Caregiver 2</label>
-                <select id="caregiver2" name="caregiver2" required>
-                    <option value="">Select a caregiver</option>
-                    <option value="4">Anna Lopez</option>
-                    <option value="5">James Carter</option>
-                    <option value="6">Maria Gomez</option>
-                    <option value="7">Priya Shah</option>
-                </select>
-
-                <label for="caregiver3">Caregiver 3</label>
-                <select id="caregiver3" name="caregiver3" required>
-                    <option value="">Select a caregiver</option>
-                    <option value="4">Anna Lopez</option>
-                    <option value="5">James Carter</option>
-                    <option value="6">Maria Gomez</option>
-                    <option value="7">Priya Shah</option>
-                </select>
-
-                <label for="caregiver4">Caregiver 4</label>
-                <select id="caregiver4" name="caregiver4" required>
-                    <option value="">Select a caregiver</option>
-                    <option value="4">Anna Lopez</option>
-                    <option value="5">James Carter</option>
-                    <option value="6">Maria Gomez</option>
-                    <option value="7">Priya Shah</option>
-                </select>
+                @foreach ([1, 2, 3, 4] as $slot)
+                    <label for="caregiver{{ $slot }}_id">Caregiver {{ $slot }}</label>
+                    <select id="caregiver{{ $slot }}_id" name="caregiver{{ $slot }}_id" required>
+                        <option value="">Select a caregiver</option>
+                        @foreach ($caregivers as $id => $name)
+                            <option value="{{ $id }}" {{ (string) old('caregiver' . $slot . '_id') === (string) $id ? 'selected' : '' }}>{{ $name }}</option>
+                        @endforeach
+                    </select>
+                @endforeach
 
                 <button type="submit">Save Roster</button>
             </form>

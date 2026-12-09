@@ -15,55 +15,61 @@
         <section>
             <h2>Family Member's Home</h2>
             <p class="access-note">Only accessible by family members.</p>
+            @include('partials.messages')
 
             <form method="GET" action="/family-home" class="search-form">
                 <div>
                     <label for="date">Date</label>
-                    <input type="date" id="date" name="date" value="2026-12-07">
+                    <input type="date" id="date" name="date" value="{{ $date }}">
                 </div>
                 <div>
                     <label for="family_code">Family Code</label>
-                    <input type="text" id="family_code" name="family_code" required>
+                    <input type="text" id="family_code" name="family_code" value="{{ request('family_code') }}" required>
                 </div>
                 <div>
                     <label for="patient_id">Patient ID</label>
-                    <input type="number" id="patient_id" name="patient_id" required>
+                    <input type="number" id="patient_id" name="patient_id" min="1" value="{{ request('patient_id') }}" required>
                 </div>
                 <button type="submit">View</button>
             </form>
         </section>
 
-        <section>
-            <h2>Patient Care</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Dr. Name</th>
-                        <th>Dr Appointment</th>
-                        <th>Caregiver Name</th>
-                        <th>Morning</th>
-                        <th>Afternoon</th>
-                        <th>Night</th>
-                        <th>Breakfast</th>
-                        <th>Lunch</th>
-                        <th>Dinner</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Dr. Alan Brooks</td>
-                        <td><input type="checkbox" checked disabled></td>
-                        <td>Anna Lopez</td>
-                        <td><input type="checkbox" checked disabled></td>
-                        <td><input type="checkbox" checked disabled></td>
-                        <td><input type="checkbox" disabled></td>
-                        <td><input type="checkbox" checked disabled></td>
-                        <td><input type="checkbox" disabled></td>
-                        <td><input type="checkbox" disabled></td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+        @if ($result)
+            <section>
+                <h2>{{ $result['patientName'] }} on {{ $date }}</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dr. Name</th>
+                            <th>Dr Appointment</th>
+                            <th>Caregiver Name</th>
+                            <th>Morning</th>
+                            <th>Afternoon</th>
+                            <th>Night</th>
+                            <th>Breakfast</th>
+                            <th>Lunch</th>
+                            <th>Dinner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{{ $result['doctorName'] }}</td>
+                            <td>
+                                @if ($result['appointment'])
+                                    <input type="checkbox" disabled {{ $result['appointment']->is_completed ? 'checked' : '' }}>
+                                @else
+                                    None
+                                @endif
+                            </td>
+                            <td>{{ $result['caregiverName'] }}</td>
+                            @foreach (['morning_med', 'afternoon_med', 'night_med', 'breakfast', 'lunch', 'dinner'] as $field)
+                                <td><input type="checkbox" disabled {{ $result['checked'][$field] ? 'checked' : '' }}></td>
+                            @endforeach
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        @endif
 
         <p><a href="/">Back to Home</a></p>
     </main>

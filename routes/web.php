@@ -4,6 +4,15 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\RegistrationApprovalController;
+use App\Http\Controllers\AdditionalInfoController;
+use App\Http\Controllers\AdminReportController;
+use App\Http\Controllers\AppointmentController;
+use App\Http\Controllers\CaregiverHomeController;
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\FamilyHomeController;
+use App\Http\Controllers\PatientHomeController;
+use App\Http\Controllers\RosterController;
+use App\Http\Middleware\RoleAccess;
 
 Route::get('/', function () {
     return view('home');
@@ -35,30 +44,39 @@ Route::get('/doctor-home', function () {
 Route::get('/payment', function () {
     return view('payment');
 });
-Route::get('/additional-info', function () {
-    return view('additional-patient-info');
-});
-Route::get('/patient-home', function () {
-    return view('patients-home');
-});
-Route::get('/caregiver-home', function () {
-    return view('caregivers-home');
-});
-Route::get('/family-home', function () {
-    return view('family-home');
-});
-Route::get('/appointments', function () {
-    return view('doctor-appointment');
-});
-Route::get('/employees', function () {
-    return view('employee');
-});
-Route::get('/roster', function () {
-    return view('roster');
-});
-Route::get('/roster/new', function () {
-    return view('new-roster');
-});
-Route::get('/admin-report', function () {
-    return view('admin-report');
-});
+Route::get('/additional-info', [AdditionalInfoController::class, 'index'])
+    ->middleware(RoleAccess::class . ':admin,supervisor');
+Route::post('/additional-info', [AdditionalInfoController::class, 'store'])
+    ->middleware(RoleAccess::class . ':admin,supervisor');
+
+Route::get('/patient-home', [PatientHomeController::class, 'show'])
+    ->middleware(RoleAccess::class . ':patient');
+Route::post('/patient-home', [PatientHomeController::class, 'update'])
+    ->middleware(RoleAccess::class . ':patient');
+
+Route::get('/caregiver-home', [CaregiverHomeController::class, 'show'])
+    ->middleware(RoleAccess::class . ':caregiver');
+Route::post('/caregiver-home', [CaregiverHomeController::class, 'update'])
+    ->middleware(RoleAccess::class . ':caregiver');
+
+Route::get('/family-home', [FamilyHomeController::class, 'show'])
+    ->middleware(RoleAccess::class . ':family');
+
+Route::get('/appointments', [AppointmentController::class, 'index'])
+    ->middleware(RoleAccess::class . ':admin,supervisor');
+Route::post('/appointments', [AppointmentController::class, 'store'])
+    ->middleware(RoleAccess::class . ':admin,supervisor');
+
+Route::get('/employees', [EmployeeController::class, 'index'])
+    ->middleware(RoleAccess::class . ':admin,supervisor');
+Route::post('/employees', [EmployeeController::class, 'updateSalary'])
+    ->middleware(RoleAccess::class . ':admin');
+
+Route::get('/roster', [RosterController::class, 'index']);
+Route::get('/roster/new', [RosterController::class, 'create'])
+    ->middleware(RoleAccess::class . ':admin,supervisor');
+Route::post('/roster/new', [RosterController::class, 'store'])
+    ->middleware(RoleAccess::class . ':admin,supervisor');
+
+Route::get('/admin-report', [AdminReportController::class, 'index'])
+    ->middleware(RoleAccess::class . ':admin,supervisor');

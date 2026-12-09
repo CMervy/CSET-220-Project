@@ -15,52 +15,65 @@
         <section>
             <h2>Patient's Home</h2>
             <p class="access-note">Only accessible by patient.</p>
+            @include('partials.messages')
 
-            <form method="GET" action="/patient-home" class="search-form">
-                <div>
-                    <label for="patient_id">Patient ID</label>
-                    <input type="number" id="patient_id" name="patient_id" value="1" class="readonly-field" readonly>
-                </div>
-                <div>
-                    <label for="patient_name">Patient Name</label>
-                    <input type="text" id="patient_name" name="patient_name" value="John Smith" class="readonly-field" readonly>
-                </div>
-                <div>
-                    <label for="date">Date</label>
-                    <input type="date" id="date" name="date" value="2026-12-07">
-                </div>
-                <button type="submit">View Date</button>
-            </form>
+            @if (! $patient)
+                <p>Your account doesn't have a patient record set up yet, so there is nothing to show.</p>
+            @else
+                <form method="GET" action="/patient-home" class="search-form">
+                    <div>
+                        <label for="patient_id">Patient ID</label>
+                        <input type="number" id="patient_id" name="patient_id" value="{{ $patient->patient_id }}" class="readonly-field" readonly>
+                    </div>
+                    <div>
+                        <label for="patient_name">Patient Name</label>
+                        <input type="text" id="patient_name" value="{{ $patientName }}" class="readonly-field" readonly>
+                    </div>
+                    <div>
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date" value="{{ $date }}">
+                    </div>
+                    <button type="submit">View Date</button>
+                </form>
+            @endif
         </section>
 
-        <section>
-            <h2>Today's Care</h2>
-            <form method="POST" action="/patient-home">
-                @csrf
-                <label for="doctor_name">Dr. Name</label>
-                <input type="text" id="doctor_name" name="doctor_name" value="Dr. Alan Brooks" class="readonly-field" readonly>
+        @if ($patient)
+            <section>
+                <h2>Care for {{ $date }}</h2>
+                <form method="POST" action="/patient-home">
+                    @csrf
+                    <input type="hidden" name="patient_id" value="{{ $patient->patient_id }}">
+                    <input type="hidden" name="date" value="{{ $date }}">
 
-                <label for="caregiver_name">Caregiver Name</label>
-                <input type="text" id="caregiver_name" name="caregiver_name" value="Anna Lopez" class="readonly-field" readonly>
+                    <label for="doctor_name">Dr. Name</label>
+                    <input type="text" id="doctor_name" value="{{ $doctorName }}" class="readonly-field" readonly>
 
-                <div class="checks">
-                    <h3>Doctor's Appointment</h3>
-                    <label><input type="checkbox" name="doctor_appointment"> Doctor's appointment completed</label>
+                    <label for="caregiver_name">Caregiver Name</label>
+                    <input type="text" id="caregiver_name" value="{{ $caregiverName }}" class="readonly-field" readonly>
 
-                    <h3>Medicine</h3>
-                    <label><input type="checkbox" name="morning_med"> Morning</label>
-                    <label><input type="checkbox" name="afternoon_med"> Afternoon</label>
-                    <label><input type="checkbox" name="night_med"> Night</label>
+                    <div class="checks">
+                        @if ($appointment)
+                            <h3>Doctor's Appointment</h3>
+                            <label>
+                                <input type="checkbox" name="doctor_appointment" value="1" {{ $appointment->is_completed ? 'checked' : '' }}>
+                                Doctor's appointment completed
+                            </label>
+                        @endif
 
-                    <h3>Meals</h3>
-                    <label><input type="checkbox" name="breakfast_med"> Breakfast</label>
-                    <label><input type="checkbox" name="lunch_med"> Lunch</label>
-                    <label><input type="checkbox" name="dinner_med"> Dinner</label>
-                </div>
+                        <h3>Medicine</h3>
+                        <label><input type="checkbox" name="morning_med" value="1" {{ $checked['morning_med'] ? 'checked' : '' }}> Morning medicine</label>
+                        <label><input type="checkbox" name="afternoon_med" value="1" {{ $checked['afternoon_med'] ? 'checked' : '' }}> Afternoon medicine</label>
+                        <label><input type="checkbox" name="night_med" value="1" {{ $checked['night_med'] ? 'checked' : '' }}> Night medicine</label>
+                        <label><input type="checkbox" name="breakfast" value="1" {{ $checked['breakfast'] ? 'checked' : '' }}> Breakfast medicine</label>
+                        <label><input type="checkbox" name="lunch" value="1" {{ $checked['lunch'] ? 'checked' : '' }}> Lunch medicine</label>
+                        <label><input type="checkbox" name="dinner" value="1" {{ $checked['dinner'] ? 'checked' : '' }}> Dinner medicine</label>
+                    </div>
 
-                <button type="submit">Save</button>
-            </form>
-        </section>
+                    <button type="submit">Save</button>
+                </form>
+            </section>
+        @endif
 
         <p><a href="/">Back to Home</a></p>
     </main>

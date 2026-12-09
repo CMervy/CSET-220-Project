@@ -15,60 +15,55 @@
         <section>
             <h2>Search Employees</h2>
             <p class="access-note">Only accessible by admin and supervisor.</p>
+            @include('partials.messages')
 
             <form method="GET" action="/employees" class="search-form">
                 <div>
                     <label for="id">ID</label>
-                    <input type="number" id="id" name="id">
+                    <input type="number" id="id" name="id" min="1" value="{{ request('id') }}">
                 </div>
                 <div>
                     <label for="name">Name</label>
-                    <input type="text" id="name" name="name">
+                    <input type="text" id="name" name="name" value="{{ request('name') }}">
                 </div>
                 <div>
                     <label for="role">Role</label>
-                    <input type="text" id="role" name="role">
+                    <input type="text" id="role" name="role" value="{{ request('role') }}">
                 </div>
                 <div>
-                    <label for="salary">Salary</label>
-                    <input type="number" id="salary" name="salary">
+                    <label for="salary">Salary (at least)</label>
+                    <input type="number" id="salary" name="salary" min="0" value="{{ request('salary') }}">
                 </div>
                 <button type="submit">Search</button>
             </form>
         </section>
 
         <section>
-            <h2>All Employees</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>Role</th>
-                        <th>Salary</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Alan Brooks</td>
-                        <td>Doctor</td>
-                        <td>$150,000</td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>Anna Lopez</td>
-                        <td>Caregiver</td>
-                        <td>$42,000</td>
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td>Mark Davis</td>
-                        <td>Supervisor</td>
-                        <td>$65,000</td>
-                    </tr>
-                </tbody>
-            </table>
+            <h2>Employees</h2>
+            @if ($employees->isEmpty())
+                <p>No employees match that search.</p>
+            @else
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Salary</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($employees as $employee)
+                            <tr>
+                                <td>{{ $employee->emp_id }}</td>
+                                <td>{{ $employee->user->first_name }} {{ $employee->user->last_name }}</td>
+                                <td>{{ $employee->user->role->name }}</td>
+                                <td>${{ number_format((float) $employee->salary, 2) }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @endif
         </section>
 
         <section>
@@ -78,7 +73,7 @@
             <form method="POST" action="/employees">
                 @csrf
                 <label for="employee_id">Emp ID</label>
-                <input type="number" id="employee_id" name="employee_id" required>
+                <input type="number" id="employee_id" name="employee_id" min="1" required>
 
                 <label for="new_salary">New Salary</label>
                 <input type="number" id="new_salary" name="new_salary" min="0" step="0.01" required>

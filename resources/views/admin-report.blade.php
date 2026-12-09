@@ -15,57 +15,57 @@
         <section>
             <h2>Admin's Report</h2>
             <p class="access-note">Accessed by admin and supervisor only. Shows missed patient activity only.</p>
+            @include('partials.messages')
 
             <form method="GET" action="/admin-report" class="search-form">
                 <div>
                     <label for="date">Date</label>
-                    <input type="date" id="date" name="date" value="2026-12-07">
+                    <input type="date" id="date" name="date" value="{{ $date }}">
                 </div>
                 <button type="submit">Filter</button>
             </form>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Patient's Name</th>
-                        <th>Doctor's Name</th>
-                        <th>Doctor's Appointment</th>
-                        <th>Caregiver's Name</th>
-                        <th>Morning Medicine</th>
-                        <th>Afternoon Medicine</th>
-                        <th>Night Medicine</th>
-                        <th>Breakfast</th>
-                        <th>Lunch</th>
-                        <th>Dinner</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>John Smith</td>
-                        <td>Dr. Alan Brooks</td>
-                        <td></td>
-                        <td>Anna Lopez</td>
-                        <td></td>
-                        <td><span class="not-given">Missed</span></td>
-                        <td><span class="not-given">Missed</span></td>
-                        <td></td>
-                        <td></td>
-                        <td><span class="not-given">Missed</span></td>
-                    </tr>
-                    <tr>
-                        <td>Ruth Miller</td>
-                        <td>Dr. Sara Lee</td>
-                        <td><span class="not-given">Missed</span></td>
-                        <td>Mark Davis</td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td><span class="not-given">Missed</span></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                </tbody>
-            </table>
+            @if (count($rows) === 0)
+                <p>Nothing was missed on {{ $date }}.</p>
+            @else
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient's Name</th>
+                            <th>Doctor's Name</th>
+                            <th>Doctor's Appointment</th>
+                            <th>Caregiver's Name</th>
+                            <th>Morning Medicine</th>
+                            <th>Afternoon Medicine</th>
+                            <th>Night Medicine</th>
+                            <th>Breakfast</th>
+                            <th>Lunch</th>
+                            <th>Dinner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($rows as $row)
+                            <tr>
+                                <td>{{ $row['patient'] }}</td>
+                                <td>{{ $row['doctor'] }}</td>
+                                <td>
+                                    @if ($row['missedAppointment'])
+                                        <span class="not-given">Missed</span>
+                                    @endif
+                                </td>
+                                <td>{{ $row['caregiver'] }}</td>
+                                @foreach (['morning_med', 'afternoon_med', 'night_med', 'breakfast', 'lunch', 'dinner'] as $field)
+                                    <td>
+                                        @if ($row['missed'][$field])
+                                            <span class="not-given">Missed</span>
+                                        @endif
+                                    </td>
+                                @endforeach
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @endif
         </section>
 
         <p><a href="/">Back to Home</a></p>

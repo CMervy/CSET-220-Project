@@ -214,3 +214,31 @@ input[type="checkbox"] {
     height: 18px;
     padding: 0;
 }
+
+[hidden] {
+    display: none !important;
+}
+
+.status-message {
+    background: #e6f4ea;
+    border-left: 4px solid #1e7e34;
+    color: #1e5c2a;
+    padding: 10px 12px;
+    margin: 0 0 10px;
+    font-size: 14px;
+}
+
+.error-list {
+    background: #fdecea;
+    border-left: 4px solid #c0392b;
+    color: #8e2b20;
+    padding: 10px 12px 10px 16px;
+    margin: 0 0 10px;
+    font-size: 14px;
+}
+
+.hint {
+    color: #666;
+    font-size: 13px;
+    margin: 4px 0 0;
+}

@@ -15,48 +15,45 @@
         <section>
             <h2>Roster</h2>
             <p class="access-note">Everyone can access.</p>
+            @include('partials.messages')
 
             <form method="GET" action="/roster" class="search-form">
                 <div>
                     <label for="date">Date</label>
-                    <input type="date" id="date" name="date" value="2026-12-07">
+                    <input type="date" id="date" name="date" value="{{ request('date') }}">
                 </div>
                 <button type="submit">Filter</button>
             </form>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Supervisor</th>
-                        <th>Doctor</th>
-                        <th>Caregiver 1</th>
-                        <th>Caregiver 2</th>
-                        <th>Caregiver 3</th>
-                        <th>Caregiver 4</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>2026-12-07</td>
-                        <td>Mark Davis</td>
-                        <td>Dr. Alan Brooks</td>
-                        <td>Anna Lopez (Group 1)</td>
-                        <td>James Carter (Group 2)</td>
-                        <td>Maria Gomez (Group 3)</td>
-                        <td>Priya Shah (Group 4)</td>
-                    </tr>
-                    <tr>
-                        <td>2026-12-08</td>
-                        <td>Mark Davis</td>
-                        <td>Dr. Sara Lee</td>
-                        <td>James Carter (Group 1)</td>
-                        <td>Anna Lopez (Group 2)</td>
-                        <td>Priya Shah (Group 3)</td>
-                        <td>Maria Gomez (Group 4)</td>
-                    </tr>
-                </tbody>
-            </table>
+            @if ($rosters->isEmpty())
+                <p>No rosters found.</p>
+            @else
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Supervisor</th>
+                            <th>Doctor</th>
+                            <th>Caregiver 1</th>
+                            <th>Caregiver 2</th>
+                            <th>Caregiver 3</th>
+                            <th>Caregiver 4</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($rosters as $roster)
+                            <tr>
+                                <td>{{ $roster['date'] }}</td>
+                                <td>{{ $roster['supervisor'] }}</td>
+                                <td>{{ $roster['doctor'] }}</td>
+                                @foreach ($roster['caregivers'] as $caregiver)
+                                    <td>{{ $caregiver }}</td>
+                                @endforeach
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @endif
         </section>
 
         <p><a href="/">Back to Home</a></p>
