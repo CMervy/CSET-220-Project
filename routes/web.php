@@ -15,6 +15,7 @@ use App\Http\Controllers\RosterController;
 use App\Http\Middleware\RoleAccess;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\DoctorHomeController;
+use App\Http\Controllers\PatientOfDoctorController;
 
 Route::get('/', function () {
     return view('home');
@@ -37,9 +38,10 @@ Route::get('/patients', [PatientController::class, 'index'])
 Route::get('/registration-approval', [RegistrationApprovalController::class, 'index']);
 Route::post('/registration-approval', [RegistrationApprovalController::class, 'update']);
 
-Route::get('/patient-of-doctor', function () {
-    return view('patient-of-doctor');
-});
+Route::get('/patient-of-doctor', [PatientOfDoctorController::class, 'show'])
+    ->middleware(RoleAccess::class . ':doctor');
+Route::post('/patient-of-doctor', [PatientOfDoctorController::class, 'store'])
+    ->middleware(RoleAccess::class . ':doctor');
 
 Route::get('/doctor-home', [DoctorHomeController::class, 'index'])
     ->middleware(RoleAccess::class . ':doctor');
