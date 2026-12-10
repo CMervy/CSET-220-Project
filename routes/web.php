@@ -16,6 +16,7 @@ use App\Http\Middleware\RoleAccess;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\DoctorHomeController;
 use App\Http\Controllers\PatientOfDoctorController;
+use App\Http\Controllers\PaymentController;
 
 Route::get('/', function () {
     return view('home');
@@ -46,9 +47,11 @@ Route::post('/patient-of-doctor', [PatientOfDoctorController::class, 'store'])
 Route::get('/doctor-home', [DoctorHomeController::class, 'index'])
     ->middleware(RoleAccess::class . ':doctor');
 
-Route::get('/payment', function () {
-    return view('payment');
-});
+Route::get('/payment', [PaymentController::class, 'show'])
+    ->middleware(RoleAccess::class . ':admin');
+Route::post('/payment', [PaymentController::class, 'store'])
+    ->middleware(RoleAccess::class . ':admin');
+    
 Route::get('/additional-info', [AdditionalInfoController::class, 'index'])
     ->middleware(RoleAccess::class . ':admin,supervisor');
 Route::post('/additional-info', [AdditionalInfoController::class, 'store'])
