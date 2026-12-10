@@ -30,14 +30,18 @@ Route::post('/logout', [AuthController::class, 'logout']);
 Route::get('/register', [AuthController::class, 'showRegister']);
 Route::post('/register', [AuthController::class, 'register']);
 
-Route::get('/roles', [RoleController::class, 'index']);
-Route::post('/roles', [RoleController::class, 'store']);
+Route::get('/roles', [RoleController::class, 'index'])
+    ->middleware(RoleAccess::class . ':admin');
+Route::post('/roles', [RoleController::class, 'store'])
+    ->middleware(RoleAccess::class . ':admin');
 
 Route::get('/patients', [PatientController::class, 'index'])
-    ->middleware(RoleAccess::class . ':admin,supervisor');
+    ->middleware(RoleAccess::class . ':admin,supervisor,doctor,caregiver');
 
-Route::get('/registration-approval', [RegistrationApprovalController::class, 'index']);
-Route::post('/registration-approval', [RegistrationApprovalController::class, 'update']);
+Route::get('/registration-approval', [RegistrationApprovalController::class, 'index'])
+    ->middleware(RoleAccess::class . ':admin,supervisor');
+Route::post('/registration-approval', [RegistrationApprovalController::class, 'update'])
+    ->middleware(RoleAccess::class . ':admin,supervisor');
 
 Route::get('/patient-of-doctor', [PatientOfDoctorController::class, 'show'])
     ->middleware(RoleAccess::class . ':doctor');
@@ -51,7 +55,7 @@ Route::get('/payment', [PaymentController::class, 'show'])
     ->middleware(RoleAccess::class . ':admin');
 Route::post('/payment', [PaymentController::class, 'store'])
     ->middleware(RoleAccess::class . ':admin');
-    
+
 Route::get('/additional-info', [AdditionalInfoController::class, 'index'])
     ->middleware(RoleAccess::class . ':admin,supervisor');
 Route::post('/additional-info', [AdditionalInfoController::class, 'store'])
