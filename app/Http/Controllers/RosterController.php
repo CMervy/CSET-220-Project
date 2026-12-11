@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Concerns\CareHelpers;
 use App\Models\Roster;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class RosterController extends Controller
 {
@@ -31,7 +32,7 @@ class RosterController extends Controller
             }
 
             return [
-                'date' => $roster->date->format('Y-m-d'),
+                'date' => Carbon::parse($roster->date)->toDateString(),
                 'supervisor' => $this->nameOf($roster->supervisor),
                 'doctor' => 'Dr. ' . $this->nameOf($roster->doctor),
                 'caregivers' => $caregivers,
@@ -62,7 +63,7 @@ class RosterController extends Controller
             'caregiver4_id' => 'required|integer|exists:employees,emp_id',
         ]);
 
-        if (Roster::whereDate('date', $data['date'])->exists()) {
+        if (Roster::query()->whereDate('date', $data['date'])->exists()) {
             return back()
                 ->withErrors(['date' => 'A roster already exists for that date.'])
                 ->withInput();
@@ -89,7 +90,7 @@ class RosterController extends Controller
         ];
 
         foreach ($roleChecks as $field => $role) {
-            if (! $this->employeesWithRole($role)->contains('emp_id', (int) $data[$field])) {
+            if (!$this->employeesWithRole($role)->contains('emp_id', (int) $data[$field])) {
                 return back()
                     ->withErrors([$field => 'That person is not a ' . strtolower($role) . '.'])
                     ->withInput();

@@ -68,7 +68,7 @@ trait CareHelpers
     {
         $group = (int) $patient->group;
 
-        if (! $roster || $group < 1 || $group > 4) {
+        if (!$roster || $group < 1 || $group > 4) {
             return null;
         }
 

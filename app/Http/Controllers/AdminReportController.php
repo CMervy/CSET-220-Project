@@ -34,7 +34,7 @@ class AdminReportController extends Controller
                 $missed[$field] = ! $checked[$field];
             }
 
-            if (! $missedAppointment && ! in_array(true, $missed, true)) {
+            if (!$missedAppointment && !in_array(true, $missed, true)) {
                 continue;
             }
 

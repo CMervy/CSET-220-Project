@@ -38,7 +38,7 @@ class AdditionalInfoController extends Controller
 
         $patient = Patient::with('user')->findOrFail($data['patient_id']);
 
-        if (! $patient->user || ! $patient->user->is_approved) {
+        if (!$patient->user || !$patient->user->is_approved) {
             return back()
                 ->withErrors(['patient_id' => 'This patient\'s registration has not been approved yet.'])
                 ->withInput();

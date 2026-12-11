@@ -20,7 +20,7 @@ class PatientHomeController extends Controller
             return Patient::with('user')->find($user->patient->patient_id);
         }
 
-        if (! RoleAccess::ENFORCE && $request->filled('patient_id')) {
+        if (!RoleAccess::ENFORCE && $request->filled('patient_id')) {
             return Patient::with('user')->find($request->input('patient_id'));
         }
 
@@ -31,7 +31,7 @@ class PatientHomeController extends Controller
     {
         $patient = $this->currentPatient($request);
 
-        if (! $patient) {
+        if (!$patient) {
             return view('patients-home', ['patient' => null]);
         }
 
@@ -57,7 +57,7 @@ class PatientHomeController extends Controller
     {
         $patient = $this->currentPatient($request);
 
-        if (! $patient) {
+        if (!$patient) {
             return back()->withErrors(['patient_id' => 'There is no patient record for this account.']);
         }
 
@@ -67,7 +67,7 @@ class PatientHomeController extends Controller
 
         $existing = $this->activityFor($patient, $date);
 
-        if (! $caregiver && ! $existing) {
+        if (!$caregiver && !$existing) {
             return back()->withErrors([
                 'date' => 'No caregiver is scheduled for your group on that date yet, so this can\'t be saved.',
             ]);

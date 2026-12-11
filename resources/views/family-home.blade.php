@@ -17,6 +17,12 @@
             <p class="access-note">Only accessible by family members.</p>
             @include('partials.messages')
 
+            @if (!empty($mismatch))
+                <ul class="error-list">
+                    <li>{{ $mismatch }}</li>
+                </ul>
+            @endif
+
             <form method="GET" action="/family-home" class="search-form">
                 <div>
                     <label for="date">Date</label>

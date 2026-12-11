@@ -22,7 +22,7 @@ class CaregiverHomeController extends Controller
             return Employee::with('user')->find($user->employee->emp_id);
         }
 
-        if (! RoleAccess::ENFORCE && $request->filled('emp_id')) {
+        if (!RoleAccess::ENFORCE && $request->filled('emp_id')) {
             return Employee::with('user')->find($request->input('emp_id'));
         }
 
@@ -56,7 +56,7 @@ class CaregiverHomeController extends Controller
     {
         $caregiver = $this->currentCaregiver($request);
 
-        if (! $caregiver) {
+        if (!$caregiver) {
             return view('caregivers-home', ['caregiver' => null]);
         }
 
@@ -86,7 +86,7 @@ class CaregiverHomeController extends Controller
     {
         $caregiver = $this->currentCaregiver($request);
 
-        if (! $caregiver) {
+        if (!$caregiver) {
             return back()->withErrors(['emp_id' => 'There is no employee record for this account.']);
         }
 

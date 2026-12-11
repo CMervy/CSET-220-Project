@@ -13,19 +13,19 @@ class RoleAccess
 
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        if (! self::ENFORCE) {
+        if (!self::ENFORCE) {
             return $next($request);
         }
 
         $user = Auth::user();
 
-        if (! $user) {
+        if (!$user) {
             return redirect('/login');
         }
 
         $userRole = strtolower($user->role->name ?? '');
 
-        if (! in_array($userRole, array_map('strtolower', $roles))) {
+        if (!in_array($userRole, array_map('strtolower', $roles))) {
             abort(403, 'You do not have access to this page.');
         }
 

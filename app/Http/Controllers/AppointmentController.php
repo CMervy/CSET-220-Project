@@ -6,6 +6,7 @@ use App\Http\Controllers\Concerns\CareHelpers;
 use App\Models\Appointment;
 use App\Models\Roster;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class AppointmentController extends Controller
 {
@@ -18,7 +19,7 @@ class AppointmentController extends Controller
         });
 
         $doctors = Roster::with('doctor.user')->get()->mapWithKeys(function ($roster) {
-            return [$roster->date->format('Y-m-d') => [
+            return [Carbon::parse($roster->date)->toDateString() => [
                 'id' => $roster->doctor_id,
                 'name' => 'Dr. ' . $this->nameOf($roster->doctor),
             ]];
@@ -38,9 +39,9 @@ class AppointmentController extends Controller
             'doctor_id' => 'required|integer|exists:employees,emp_id',
         ]);
 
-        $roster = Roster::whereDate('date', $data['date'])->first();
+        $roster = Roster::query()->whereDate('date', $data['date'])->first();
 
-        if (! $roster || (int) $roster->doctor_id !== (int) $data['doctor_id']) {
+        if (!$roster || (int) $roster->doctor_id !== (int) $data['doctor_id']) {
             return back()
                 ->withErrors(['doctor_id' => 'That doctor is not working on the chosen date.'])
                 ->withInput();
